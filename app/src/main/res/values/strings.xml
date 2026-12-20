@@ -1,3 +1,19 @@
 <resources>
-    <string name="app_name">dicoding-event-app</string>
+    <string name="app_name">Dicoding Event</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_upcoming">Upcoming</string>
+    <string name="nav_finished">Finished</string>
+    <string name="home_subtitle">Recommendation event for you!</string>
+    <string name="upcoming_events">Upcoming Events</string>
+    <string name="finished_events">Finished Events</string>
+    <string name="upcoming_subtitle">Don\'t miss these upcoming tech events</string>
+    <string name="finished_subtitle">Explore past events and highlights</string>
+    <string name="retry">Retry</string>
+    <string name="register">Register</string>
+    <string name="event_detail">Event Detail</string>
+    <string name="organizer_format">Organized by %1$s</string>
+    <string name="remaining_quota_format">Remaining Quota: %1$d</string>
+    <string name="no_events_found">No events available right now.</string>
+    <string name="event_image_desc">Event banner image</string>
+    <string name="invalid_event_link">Event link is unavailable.</string>
 </resources>
