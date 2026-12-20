@@ -6,6 +6,7 @@ import com.imaldi.dicoding_event_app.data.repository.EventRepository
 import com.imaldi.dicoding_event_app.di.Injection
 import com.imaldi.dicoding_event_app.ui.common.FinishedViewModel
 import com.imaldi.dicoding_event_app.ui.common.UpcomingViewModel
+import com.imaldi.dicoding_event_app.ui.home.HomeViewModel
 
 class ViewModelFactory private constructor(
     private val repository: EventRepository
@@ -14,6 +15,9 @@ class ViewModelFactory private constructor(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return when {
+            modelClass.isAssignableFrom(HomeViewModel::class.java) -> {
+                HomeViewModel(repository) as T
+            }
             modelClass.isAssignableFrom(UpcomingViewModel::class.java) -> {
                 UpcomingViewModel(repository) as T
             }
