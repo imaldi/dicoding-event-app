@@ -1,0 +1,38 @@
+package com.imaldi.dicoding_event_app.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.imaldi.dicoding_event_app.data.repository.EventRepository
+import com.imaldi.dicoding_event_app.di.Injection
+import com.imaldi.dicoding_event_app.ui.common.FinishedViewModel
+import com.imaldi.dicoding_event_app.ui.common.UpcomingViewModel
+
+class ViewModelFactory private constructor(
+    private val repository: EventRepository
+) : ViewModelProvider.NewInstanceFactory() {
+
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return when {
+            modelClass.isAssignableFrom(UpcomingViewModel::class.java) -> {
+                UpcomingViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(FinishedViewModel::class.java) -> {
+                FinishedViewModel(repository) as T
+            }
+            else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+    }
+
+    companion object {
+        @Volatile
+        private var instance: ViewModelFactory? = null
+
+        fun getInstance(): ViewModelFactory =
+            instance ?: synchronized(this) {
+                instance ?: ViewModelFactory(Injection.provideRepository()).also {
+                    instance = it
+                }
+            }
+    }
+}
