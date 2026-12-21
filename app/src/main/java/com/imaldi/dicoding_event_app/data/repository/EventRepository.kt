@@ -1,13 +1,18 @@
 package com.imaldi.dicoding_event_app.data.repository
 
 import com.imaldi.dicoding_event_app.data.Result
+import com.imaldi.dicoding_event_app.data.local.entity.FavoriteEventEntity
+import com.imaldi.dicoding_event_app.data.local.entity.toFavoriteEntity
+import com.imaldi.dicoding_event_app.data.local.room.FavoriteEventDao
 import com.imaldi.dicoding_event_app.data.remote.response.EventItem
 import com.imaldi.dicoding_event_app.data.remote.retrofit.ApiService
 import java.io.IOException
+import kotlinx.coroutines.flow.Flow
 import retrofit2.HttpException
 
 class EventRepository private constructor(
-    private val apiService: ApiService
+    private val apiService: ApiService,
+    private val favoriteDao: FavoriteEventDao
 ) {
     suspend fun getEvents(active: Int, limit: Int? = null): Result<List<EventItem>> {
         return safeApiCall {
@@ -32,6 +37,18 @@ class EventRepository private constructor(
         }
     }
 
+    fun getFavoriteEvents(): Flow<List<FavoriteEventEntity>> = favoriteDao.getFavoriteEvents()
+
+    fun isFavoriteEvent(eventId: Int): Flow<Boolean> = favoriteDao.isFavorite(eventId)
+
+    suspend fun addFavorite(event: EventItem) {
+        favoriteDao.insertFavorite(event.toFavoriteEntity())
+    }
+
+    suspend fun removeFavorite(eventId: Int) {
+        favoriteDao.deleteFavoriteById(eventId)
+    }
+
     private suspend fun <T> safeApiCall(block: suspend () -> Result<T>): Result<T> {
         return try {
             block()
@@ -48,9 +65,12 @@ class EventRepository private constructor(
         @Volatile
         private var instance: EventRepository? = null
 
-        fun getInstance(apiService: ApiService): EventRepository =
+        fun getInstance(
+            apiService: ApiService,
+            favoriteDao: FavoriteEventDao
+        ): EventRepository =
             instance ?: synchronized(this) {
-                instance ?: EventRepository(apiService).also { instance = it }
+                instance ?: EventRepository(apiService, favoriteDao).also { instance = it }
             }
     }
 }

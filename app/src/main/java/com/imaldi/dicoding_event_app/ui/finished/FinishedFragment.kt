@@ -10,7 +10,7 @@ import com.imaldi.dicoding_event_app.ui.common.FinishedViewModel
 class FinishedFragment : BaseEventListFragment() {
 
     private val viewModel: FinishedViewModel by viewModels {
-        ViewModelFactory.getInstance()
+        ViewModelFactory.getInstance(requireContext())
     }
 
     override val titleRes: Int = R.string.finished_events

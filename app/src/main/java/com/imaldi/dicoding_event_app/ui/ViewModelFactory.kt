@@ -1,7 +1,9 @@
 package com.imaldi.dicoding_event_app.ui
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.imaldi.dicoding_event_app.data.local.datastore.SettingPreferences
 import com.imaldi.dicoding_event_app.data.repository.EventRepository
 import com.imaldi.dicoding_event_app.di.Injection
 import com.imaldi.dicoding_event_app.ui.common.FinishedViewModel
@@ -10,7 +12,8 @@ import com.imaldi.dicoding_event_app.ui.detail.DetailViewModel
 import com.imaldi.dicoding_event_app.ui.home.HomeViewModel
 
 class ViewModelFactory private constructor(
-    private val repository: EventRepository
+    private val repository: EventRepository,
+    private val settingPreferences: SettingPreferences
 ) : ViewModelProvider.NewInstanceFactory() {
 
     @Suppress("UNCHECKED_CAST")
@@ -36,11 +39,12 @@ class ViewModelFactory private constructor(
         @Volatile
         private var instance: ViewModelFactory? = null
 
-        fun getInstance(): ViewModelFactory =
+        fun getInstance(context: Context): ViewModelFactory =
             instance ?: synchronized(this) {
-                instance ?: ViewModelFactory(Injection.provideRepository()).also {
-                    instance = it
-                }
+                instance ?: ViewModelFactory(
+                    Injection.provideRepository(context),
+                    Injection.provideSettingPreferences(context)
+                ).also { instance = it }
             }
     }
 }

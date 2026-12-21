@@ -10,7 +10,7 @@ import com.imaldi.dicoding_event_app.ui.common.UpcomingViewModel
 class UpcomingFragment : BaseEventListFragment() {
 
     private val viewModel: UpcomingViewModel by viewModels {
-        ViewModelFactory.getInstance()
+        ViewModelFactory.getInstance(requireContext())
     }
 
     override val titleRes: Int = R.string.upcoming_events
