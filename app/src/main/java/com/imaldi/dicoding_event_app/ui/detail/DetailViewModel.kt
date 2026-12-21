@@ -3,6 +3,7 @@ package com.imaldi.dicoding_event_app.ui.detail
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.imaldi.dicoding_event_app.data.Result
 import com.imaldi.dicoding_event_app.data.remote.response.EventItem
@@ -26,6 +27,19 @@ class DetailViewModel(
         _eventDetail.value = Result.Loading
         viewModelScope.launch {
             _eventDetail.value = repository.getEventDetail(eventId)
+        }
+    }
+
+    fun isFavorite(eventId: Int): LiveData<Boolean> =
+        repository.isFavoriteEvent(eventId).asLiveData()
+
+    fun toggleFavorite(event: EventItem, isCurrentlyFavorite: Boolean) {
+        viewModelScope.launch {
+            if (isCurrentlyFavorite) {
+                repository.removeFavorite(event.id)
+            } else {
+                repository.addFavorite(event)
+            }
         }
     }
 }

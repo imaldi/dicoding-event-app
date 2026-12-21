@@ -9,6 +9,7 @@ import com.imaldi.dicoding_event_app.di.Injection
 import com.imaldi.dicoding_event_app.ui.common.FinishedViewModel
 import com.imaldi.dicoding_event_app.ui.common.UpcomingViewModel
 import com.imaldi.dicoding_event_app.ui.detail.DetailViewModel
+import com.imaldi.dicoding_event_app.ui.favorite.FavoriteViewModel
 import com.imaldi.dicoding_event_app.ui.home.HomeViewModel
 
 class ViewModelFactory private constructor(
@@ -30,6 +31,9 @@ class ViewModelFactory private constructor(
             }
             modelClass.isAssignableFrom(DetailViewModel::class.java) -> {
                 DetailViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(FavoriteViewModel::class.java) -> {
+                FavoriteViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }

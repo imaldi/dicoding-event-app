@@ -27,6 +27,9 @@ class DetailActivity : AppCompatActivity() {
         ViewModelFactory.getInstance(this)
     }
 
+    private var currentEvent: EventItem? = null
+    private var isFavorite: Boolean = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -52,6 +55,18 @@ class DetailActivity : AppCompatActivity() {
         viewModel.loadEventDetail(eventId)
         binding.errorState.btnRetry.setOnClickListener {
             viewModel.loadEventDetail(eventId, forceRefresh = true)
+        }
+
+        viewModel.isFavorite(eventId).observe(this) { favorite ->
+            isFavorite = favorite
+            val iconRes = if (favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border
+            binding.fabFavorite.setImageResource(iconRes)
+        }
+
+        binding.fabFavorite.setOnClickListener {
+            currentEvent?.let { event ->
+                viewModel.toggleFavorite(event, isFavorite)
+            }
         }
 
         viewModel.eventDetail.observe(this) { result ->
@@ -81,6 +96,7 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun bindEventDetail(event: EventItem) {
+        currentEvent = event
         binding.toolbar.title = event.name
         binding.tvEventName.text = event.name
         binding.tvEventOwner.text = getString(R.string.organizer_format, event.ownerName)
