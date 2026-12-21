@@ -11,6 +11,7 @@ import com.imaldi.dicoding_event_app.ui.common.UpcomingViewModel
 import com.imaldi.dicoding_event_app.ui.detail.DetailViewModel
 import com.imaldi.dicoding_event_app.ui.favorite.FavoriteViewModel
 import com.imaldi.dicoding_event_app.ui.home.HomeViewModel
+import com.imaldi.dicoding_event_app.ui.setting.SettingViewModel
 
 class ViewModelFactory private constructor(
     private val repository: EventRepository,
@@ -34,6 +35,9 @@ class ViewModelFactory private constructor(
             }
             modelClass.isAssignableFrom(FavoriteViewModel::class.java) -> {
                 FavoriteViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(SettingViewModel::class.java) -> {
+                SettingViewModel(settingPreferences) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }

@@ -14,4 +14,14 @@
         android:id="@+id/navigation_finished"
         android:icon="@drawable/ic_finished"
         android:title="@string/nav_finished" />
+
+    <item
+        android:id="@+id/navigation_favorite"
+        android:icon="@drawable/ic_favorite"
+        android:title="@string/nav_favorite" />
+
+    <item
+        android:id="@+id/navigation_setting"
+        android:icon="@drawable/ic_setting"
+        android:title="@string/nav_setting" />
 </menu>
