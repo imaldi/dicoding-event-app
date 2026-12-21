@@ -13,7 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.imaldi.dicoding_event_app.R
-import com.imaldi.dicoding_event_app.data.Result
+import com.imaldi.dicoding_event_app.data.Result as DataResult
 import com.imaldi.dicoding_event_app.data.remote.response.EventItem
 import com.imaldi.dicoding_event_app.di.Injection
 import com.imaldi.dicoding_event_app.ui.detail.DetailActivity
@@ -33,15 +33,15 @@ class DailyReminderWorker(
 
         val repository = Injection.provideRepository(applicationContext)
         return when (val result = repository.getEvents(active = -1, limit = 1)) {
-            is Result.Success -> {
+            is DataResult.Success -> {
                 val nearestEvent = result.data.firstOrNull()
                 if (nearestEvent != null) {
                     showNotification(nearestEvent)
                 }
                 androidx.work.ListenableWorker.Result.success()
             }
-            is Result.Error -> androidx.work.ListenableWorker.Result.retry()
-            is Result.Loading -> androidx.work.ListenableWorker.Result.success()
+            is DataResult.Error -> androidx.work.ListenableWorker.Result.retry()
+            is DataResult.Loading -> androidx.work.ListenableWorker.Result.success()
         }
     }
 
